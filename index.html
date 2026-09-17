@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2745">
+<title>Alsazia 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Alsazia, 5-8 dicembre 2026">
+<meta property="og:description" content="Mercatini, vin chaud e un castello: il programma, la checklist e il bingo dei mercatini.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Pont_de_la_rue_Turenne_-_petite_Venise_%28Colmar%29.jpg?width=1100">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Caveat:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+  function imgFail(img) {
+    if (img.dataset.fb && !img.dataset.tried) { img.dataset.tried = "1"; img.src = img.dataset.fb; }
+    else { var box = img.closest(".ph"); if (box) { box.classList.add("missing"); } img.remove(); }
+  }
+</script>
+<style>
+  :root {
+    --paper: #fff8ec; --ink: #2a2622; --berry: #c8372d; --fir: #1f5c43; --sun: #f2b33d; --night: #1b2745;
+    --mute: #6f675c; --dots: #e6d5b3;
+    --display: "Caprasimo", Georgia, "Times New Roman", serif;
+    --hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    --body: "Nunito", "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--night); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.4; -webkit-text-size-adjust: 100%; overflow: hidden; }
+  button, input { font: inherit; color: inherit; }
+
+  /* Mazzo di slide: lo swipe è lo scroll orizzontale nativo con aggancio */
+  .deck { display: flex; height: 100vh; height: 100dvh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .deck::-webkit-scrollbar { display: none; }
+  .slide { position: relative; flex: 0 0 100%; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; scroll-snap-align: start; scroll-snap-stop: always; background: var(--paper); -webkit-overflow-scrolling: touch; }
+  .wrap { position: relative; max-width: 560px; min-height: 100%; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 18px calc(78px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+
+  .deco { position: absolute; pointer-events: none; }
+
+  /* Copertina */
+  .cover { background: var(--night); color: #fff8ec; }
+  .cover-top { display: flex; justify-content: space-between; gap: 12px; font-weight: 800; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #ffd98a; }
+  .cover .polaroid { margin: 26px 6px 0; --r: -2deg; }
+  .cover .polaroid .ph { aspect-ratio: 4 / 3.5; }
+  .cover .polaroid figcaption { font-size: 22px; }
+  .date-sticker { position: absolute; right: 10px; top: calc(52px + env(safe-area-inset-top)); z-index: 3; width: 92px; height: 92px; border-radius: 50%; background: var(--sun); color: var(--night); display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(9deg); outline: 2px dashed var(--night); outline-offset: -7px; text-align: center; }
+  .date-sticker b { font: 400 21px/1 var(--display); }
+  .date-sticker span { font-weight: 800; font-size: 11px; letter-spacing: .1em; margin-top: 3px; }
+  .cover-title { position: relative; margin-top: auto; padding-top: 28px; }
+  .cover h1 { margin: 0; font: 400 clamp(64px, 21vw, 104px)/0.9 var(--display); letter-spacing: -0.01em; }
+  .cover .sub { margin: 6px 0 0; font: 700 28px/1 var(--hand); color: var(--sun); }
+  .cover-foot { margin-top: 18px; padding-top: 12px; border-top: 2px dotted rgba(255, 248, 236, .45); display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+  .swipe-hint { margin-top: 16px; display: flex; align-items: center; gap: 8px; font: 700 22px/1 var(--hand); color: #ffd98a; }
+  .swipe-hint svg { width: 26px; height: 26px; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(7px); } }
+
+  /* Testata delle slide */
+  .day-head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .sticker { flex: none; width: 74px; height: 74px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; transform: rotate(-7deg); outline: 2px dashed rgba(255, 255, 255, .8); outline-offset: -6px; }
+  .sticker b { font: 400 32px/0.9 var(--display); }
+  .sticker span { font-weight: 800; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; margin-top: 3px; }
+  .sticker svg { width: 36px; height: 36px; }
+  .s-berry { background: var(--berry); } .s-fir { background: var(--fir); } .s-night { background: var(--night); }
+  .s-sun { background: var(--sun); color: var(--night); outline-color: rgba(27, 39, 69, .7); }
+  .ttl { flex: 1; min-width: 0; }
+  .ttl h2 { margin: 0; font: 400 26px/1.05 var(--display); }
+  .ttl .hand { margin: 3px 0 0; font: 700 20px/1.05 var(--hand); color: var(--berry); }
+
+  /* Polaroid */
+  .photos { display: grid; gap: 12px; padding: 8px 4px 2px; margin-bottom: 18px; }
+  .photos.one { grid-template-columns: 1fr; }
+  .photos.two { grid-template-columns: 2fr 3fr; }
+  .photos.three { grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  .polaroid { position: relative; margin: 0; padding: 8px 8px 5px; background: #fff; box-shadow: 0 4px 12px rgba(40, 30, 10, .24); transform: rotate(var(--r, 0deg)); }
+  .polaroid::before { content: ""; position: absolute; z-index: 2; top: -11px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: var(--tape, rgba(242, 179, 61, .82)); transform: rotate(var(--tr, -4deg)); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+  .photos.three .polaroid { padding: 5px 5px 3px; }
+  .photos.three .polaroid::before { width: 50px; margin-left: -25px; height: 16px; top: -8px; }
+  .ph { position: relative; overflow: hidden; background: #ece3d0; aspect-ratio: 4 / 3; }
+  .photos.two .ph { aspect-ratio: auto; height: clamp(190px, 58vw, 320px); }
+  .photos.three .ph { aspect-ratio: 3 / 4.4; }
+  .ph.crop-bottom img { transform: scale(1.22); transform-origin: top center; }
+  .ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ph.missing::after { content: attr(data-label); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 10px; text-align: center; font: 700 19px/1.1 var(--hand); color: var(--fir); }
+  .polaroid figcaption { padding-top: 4px; text-align: center; font: 700 19px/1.1 var(--hand); color: #3b352d; }
+  .photos.three figcaption { font-size: 16px; }
+
+  /* Programma */
+  .plan { list-style: none; margin: 0; padding: 0; }
+  .plan li { display: grid; grid-template-columns: 66px 1fr; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 2px dotted var(--dots); }
+  .plan li:last-child { border-bottom: 0; }
+  .plan time { justify-self: start; padding: 2px 10px 3px; border-radius: 99px; background: #fde7b0; font: 400 16px/1.2 var(--display); }
+  .plan span { font-weight: 600; }
+  .postit { align-self: flex-end; max-width: 88%; margin: 12px 8px 0 0; padding: 10px 16px 12px; background: #ffe08a; font: 700 21px/1.15 var(--hand); transform: rotate(1.6deg); box-shadow: 0 3px 7px rgba(40, 30, 10, .16); }
+  .postit.left { align-self: flex-start; margin: 12px 0 0 8px; transform: rotate(-1.4deg); background: #cfe8d6; }
+
+  /* Checklist a tap */
+  .progress { margin: 0 0 10px; font: 700 21px/1 var(--hand); color: var(--fir); }
+  .checks { display: flex; flex-direction: column; gap: 8px; }
+  .chk { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 10px 14px; text-align: left; font-weight: 700; background: #fff; border: 0; border-radius: 12px; box-shadow: 0 2px 6px rgba(40, 30, 10, .12); cursor: pointer; transition: transform .12s ease, background .2s ease; }
+  .chk:active { transform: scale(.98); }
+  .chk .box { flex: none; width: 26px; height: 26px; border: 2.5px solid var(--fir); border-radius: 7px; display: flex; align-items: center; justify-content: center; background: #fff; transition: background .2s ease; }
+  .chk .box svg { width: 18px; height: 18px; opacity: 0; transform: scale(.4) rotate(-20deg); transition: transform .22s cubic-bezier(.3, 1.6, .5, 1), opacity .15s ease; }
+  .chk[aria-checked="true"] { background: #e3f1e7; }
+  .chk[aria-checked="true"] .box { background: var(--fir); }
+  .chk[aria-checked="true"] .box svg { opacity: 1; transform: none; }
+  .chk[aria-checked="true"] .txt { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--mute); }
+  .chk:focus-visible, .cell:focus-visible, .mini:focus-visible, .dots button:focus-visible, .nav:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+  /* Bingo */
+  .players { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .player { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: #fff; border-radius: 12px; box-shadow: 0 2px 6px rgba(40, 30, 10, .12); }
+  .player i { flex: none; width: 18px; height: 18px; border-radius: 50%; }
+  .player.p1 i { background: var(--berry); } .player.p2 i { background: var(--fir); }
+  .player input { flex: 1; min-width: 0; width: 100%; padding: 2px 0; border: 0; border-bottom: 2px dashed var(--dots); background: transparent; font: 700 22px/1.1 var(--hand); outline: none; }
+  .player input:focus { border-bottom-color: var(--sun); }
+  .player b { font: 400 20px/1 var(--display); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cell { position: relative; aspect-ratio: 1 / 1.05; display: flex; align-items: center; justify-content: center; padding: 22px 6px 8px; text-align: center; font-weight: 800; font-size: clamp(11.5px, 3.3vw, 14.5px); line-height: 1.2; background: #fff; border: 2px dashed var(--fir); border-radius: 14px; cursor: pointer; transition: transform .12s ease, background .2s ease, color .2s ease; }
+  .cell:nth-child(even) { background: #fdf0d2; }
+  .cell:active { transform: scale(.95); }
+  .cell .who { position: absolute; top: 5px; left: 5px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--berry); background: #fff; display: flex; align-items: center; justify-content: center; font: 400 12px/1 var(--display); color: var(--ink); }
+  .cell[data-o="1"] { background: var(--berry); color: #fff; border: 2px solid var(--berry); }
+  .cell[data-o="2"] { background: var(--fir); color: #fff; border: 2px solid var(--fir); }
+  .cell[data-o="1"] .who, .cell[data-o="2"] .who { border-color: #fff; }
+  .cell.win { box-shadow: 0 0 0 4px var(--sun); animation: pop .5s ease; }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.08) rotate(-2deg); } 100% { transform: scale(1); } }
+  .banner { display: none; margin: 14px 4px 0; padding: 10px 16px 12px; background: var(--sun); color: var(--night); font: 700 24px/1.1 var(--hand); text-align: center; transform: rotate(-1.2deg); box-shadow: 0 3px 8px rgba(40, 30, 10, .2); }
+  .banner.on { display: block; }
+  .rules { margin: 14px 0 0; font-size: 13.5px; line-height: 1.45; }
+  .rules b { color: var(--fir); font-weight: 800; }
+  .extra { margin: 14px 2px 0; padding: 10px 14px 12px; background: #cfe8d6; transform: rotate(-0.5deg); box-shadow: 0 3px 7px rgba(40, 30, 10, .14); }
+  .extra > b { display: block; font: 700 22px/1.1 var(--hand); margin-bottom: 6px; }
+  .extra .row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mini { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 12px 6px 8px; border: 0; border-radius: 99px; background: #fff; font-weight: 700; font-size: 14px; cursor: pointer; }
+  .mini .box { width: 20px; height: 20px; border: 2px solid var(--fir); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+  .mini .box svg { width: 14px; height: 14px; opacity: 0; }
+  .mini[aria-checked="true"] { background: var(--fir); color: #fff; }
+  .mini[aria-checked="true"] .box { border-color: #fff; }
+  .mini[aria-checked="true"] .box svg { opacity: 1; }
+  .reset { align-self: center; margin-top: 16px; padding: 8px 16px; border: 2px solid var(--dots); border-radius: 99px; background: transparent; font-weight: 700; font-size: 13px; color: var(--mute); cursor: pointer; }
+  .credits { margin: 18px 0 0; font-size: 10.5px; line-height: 1.4; color: var(--mute); }
+  .credits a { color: inherit; }
+
+  /* Navigazione */
+  .dots { position: fixed; z-index: 20; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 99px; background: rgba(255, 248, 236, .94); box-shadow: 0 3px 12px rgba(20, 20, 40, .28); }
+  .dots button { width: 26px; height: 30px; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .dots button::after { content: ""; width: 9px; height: 9px; border-radius: 99px; background: rgba(42, 38, 34, .28); transition: width .25s ease, background .25s ease; }
+  .dots button[aria-current="true"]::after { width: 22px; background: var(--berry); }
+  .nav { display: none; position: fixed; z-index: 20; top: 50%; width: 46px; height: 46px; margin-top: -23px; border: 0; border-radius: 50%; background: rgba(255, 248, 236, .94); box-shadow: 0 3px 12px rgba(20, 20, 40, .28); font: 400 22px/1 var(--display); cursor: pointer; }
+  .nav.prev { left: 16px; } .nav.next { right: 16px; }
+  .nav[disabled] { opacity: .3; cursor: default; }
+  @media (hover: hover) and (pointer: fine) { .nav { display: block; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .swipe-hint svg, .cell.win { animation: none; }
+    .chk, .cell, .chk .box svg, .dots button::after { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position: absolute;" aria-hidden="true">
+  <symbol id="d-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.7 6.3 6.8.6-5.2 4.5 1.6 6.7L12 17l-5.9 3.6 1.6-6.7L2.5 9.4l6.8-.6z"/></symbol>
+  <symbol id="d-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.6 3.9L12 6l2.4-2.1M9.6 20.1L12 18l2.4 2.1M2.9 10.4l3.1-.7-.9-3.1M21.1 13.6l-3.1.7.9 3.1M2.9 13.6l3.1.7-.9 3.1M21.1 10.4l-3.1-.7.9-3.1"/></g></symbol>
+  <symbol id="d-check" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.6 4.6L19 7.5"/></symbol>
+  <symbol id="d-check-dark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.6 4.6L19 7.5"/></symbol>
+  <symbol id="d-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<main class="deck" id="deck" aria-label="Brochure del viaggio in Alsazia">
+
+  <section class="slide cover" aria-label="Copertina">
+    <div class="wrap">
+      <div class="cover-top"><span>On the road da Bologna</span></div>
+      <figure class="polaroid" style="--tape: rgba(200, 55, 45, .85); --tr: 3deg;">
+        <div class="ph" data-label="Colmar, la Petite Venise a Natale">
+          <img alt="La Petite Venise di Colmar illuminata per Natale" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pont_de_la_rue_Turenne_-_petite_Venise_%28Colmar%29.jpg?width=1100" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Petite_Venise_de_Colmar_%C3%A0_No%C3%ABl.jpg?width=1100" onerror="imgFail(this)">
+        </div>
+        <figcaption>Colmar, la Petite Venise con le lucine</figcaption>
+      </figure>
+      <div class="date-sticker"><b>5-8 dic</b><span>2026</span></div>
+      <div class="cover-title">
+        <svg class="deco" style="right: 18px; top: 34px; width: 26px; height: 26px; color: #ffd98a;"><use href="#d-star"/></svg>
+        <svg class="deco" style="right: 58px; top: 66px; width: 32px; height: 32px; color: #8fa3d6;"><use href="#d-flake"/></svg>
+        <h1>Alsazia</h1>
+        <p class="sub">mercatini, vin chaud e un castello</p>
+      </div>
+      <div class="cover-foot"><div><b>La base:</b> Le Refuge du Rempart, Dambach-la-Ville</div><div>sauna compresa</div></div>
+      <div class="swipe-hint">scorri <svg aria-hidden="true"><use href="#d-arrow"/></svg></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Sabato 5 dicembre">
+    <div class="wrap">
+      <header class="day-head">
+        <div class="sticker s-berry"><b>5</b><span>sabato</span></div>
+        <div class="ttl"><h2>Si parte!</h2><p class="hand">Bologna, Svizzera, Dambach-la-Ville. E poi sauna.</p></div>
+      </header>
+      <div class="photos one">
+        <figure class="polaroid" style="--r: -1.2deg;">
+          <div class="ph" data-label="Dambach-la-Ville nella nebbia">
+            <img loading="lazy" alt="Dambach-la-Ville avvolta nella nebbia" src="https://commons.wikimedia.org/wiki/Special:FilePath/Dambach-la-ville_dans_la_brume.jpg?width=1100" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Dambach-la-Ville_plain_Alsace.JPG?width=1100" onerror="imgFail(this)">
+          </div>
+          <figcaption>Dambach-la-Ville: casa per tre notti</figcaption>
+        </figure>
+      </div>
+      <ol class="plan">
+        <li><time>06:30</time><span>Si parte da Bologna: vignetta svizzera e Crit'Air sul parabrezza, caffè in mano</span></li>
+        <li><time>10:00</time><span>Sosta in Ticino, poi il tunnel del San Gottardo (17 km: scegliere bene la playlist)</span></li>
+        <li><time>15:00</time><span>Dambach-la-Ville: giro tra bastioni, porte medievali e vigne</span></li>
+        <li><time>17:00</time><span>Check-in al Refuge du Rempart e sauna. Meritata.</span></li>
+        <li><time>19:30</time><span>Cena in paese, a piedi</span></li>
+      </ol>
+      <div class="postit">Stasera nessuno guida: si brinda!</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Domenica 6 dicembre">
+    <div class="wrap">
+      <header class="day-head">
+        <div class="sticker s-fir"><b>6</b><span>domenica</span></div>
+        <div class="ttl"><h2>Borghi, bretzel e lucine</h2><p class="hand">Ribeauvillé, Riquewihr e Colmar di sera</p></div>
+      </header>
+      <div class="photos three">
+        <figure class="polaroid" style="--r: -1.8deg; --tape: rgba(31, 92, 67, .7);">
+          <div class="ph" data-label="Ribeauvillé"><img loading="lazy" alt="La Grand'Rue di Ribeauvillé" src="https://commons.wikimedia.org/wiki/Special:FilePath/0_Ribeauvill%C3%A9_-_Grand%27Rue.JPG?width=800" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Ribeauvill%C3%A9_GrandRue_a.JPG?width=800" onerror="imgFail(this)"></div>
+          <figcaption>Ribeauvillé</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r: 1.4deg; --tr: 3deg;">
+          <div class="ph" data-label="Riquewihr"><img loading="lazy" alt="La torre del Dolder a Riquewihr" src="https://commons.wikimedia.org/wiki/Special:FilePath/Dolder_in_Riquewihr_%281%29.jpg?width=800" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Riquewihr_Dolder_01.JPG?width=800" onerror="imgFail(this)"></div>
+          <figcaption>Riquewihr</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r: -0.8deg; --tape: rgba(200, 55, 45, .75);">
+          <div class="ph" data-label="Colmar"><img loading="lazy" alt="La Petite Venise di Colmar a Natale" src="https://commons.wikimedia.org/wiki/Special:FilePath/Petite_Venise_de_Colmar_%C3%A0_No%C3%ABl.jpg?width=800" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Petite_Venise_depuis_le_pont_du_boulevard_Saint-Pierre_%28Colmar%29_%283%29.jpg?width=800" onerror="imgFail(this)"></div>
+          <figcaption>Colmar by night</figcaption>
+        </figure>
+      </div>
+      <ol class="plan">
+        <li><time>09:30</time><span>P+R di Bergheim (10 € ad auto) e navetta gratuita</span></li>
+        <li><time>10:00</time><span>Mercatino medievale di Ribeauvillé: giocolieri, costumi e cinghiale allo spiedo. Si pranza lì</span></li>
+        <li><time>13:30</time><span>Riquewihr: su per la via principale fino alla torre del Dolder</span></li>
+        <li><time>16:15</time><span>Colmar: si parcheggia al Bleylé, poi Petite Venise con le lucine accese</span></li>
+        <li><time>19:30</time><span>Cena in Winstub</span></li>
+        <li><time>21:30</time><span>Rientro a Dambach, mezz'ora di A35</span></li>
+      </ol>
+      <div class="postit left">Chi guida non beve. Chi non guida brinda per due.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Lunedì 7 dicembre">
+    <div class="wrap">
+      <header class="day-head">
+        <div class="sticker s-sun"><b>7</b><span>lunedì</span></div>
+        <div class="ttl"><h2>Strasburgo in tram</h2><p class="hand">la capitale del Natale (lo dicono loro, ma hanno ragione)</p></div>
+      </header>
+      <div class="photos two">
+        <figure class="polaroid" style="--r: -1.5deg; --tape: rgba(200, 55, 45, .75);">
+          <div class="ph" data-label="Strasburgo, la cattedrale"><img loading="lazy" alt="La cattedrale di Strasburgo vista da rue Mercière con le luci di Natale" src="https://commons.wikimedia.org/wiki/Special:FilePath/Rue_Merciere_%28Strasbourg%29.jpg?width=800" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Strasbourg_Cathedral.jpg?width=800" onerror="imgFail(this)"></div>
+          <figcaption>naso all'insù</figcaption>
+        </figure>
+        <figure class="polaroid" style="--r: 1.2deg; --tr: 3deg;">
+          <div class="ph crop-bottom" data-label="Il grande albero di Place Kléber"><img loading="lazy" alt="Il grande albero di Natale illuminato in Place Kléber a Strasburgo, di sera" src="https://commons.wikimedia.org/wiki/Special:FilePath/Strasbourg%2C_france%2C_christmas_eve_%2824354020646%29.jpg?width=1100" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Strasbourg%2C_d%C3%A9cembre_2018_%2832473323608%29.jpg?width=1100" onerror="imgFail(this)"></div>
+          <figcaption>l'albero di Place Kléber</figcaption>
+        </figure>
+      </div>
+      <ol class="plan">
+        <li><time>09:00</time><span>Verso nord sulla A35, circa 35 minuti</span></li>
+        <li><time>09:45</time><span>P+R Baggersee, poi tram A o E fino in centro</span></li>
+        <li><time>10:30</time><span>Cattedrale di Notre-Dame</span></li>
+        <li><time>11:30</time><span>Petite France: canali, case a graticcio e pranzo in taverna</span></li>
+        <li><time>15:00</time><span>Place Kléber: il grande albero e le luminarie all'imbrunire</span></li>
+        <li><time>19:45</time><span>Cena a Obernai, poi rientro a Dambach</span></li>
+      </ol>
+      <div class="postit">Un solo biglietto P+R vale per tutta l'auto, tram compreso.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Martedì 8 dicembre">
+    <div class="wrap">
+      <header class="day-head">
+        <div class="sticker s-night"><b>8</b><span>martedì</span></div>
+        <div class="ttl"><h2>Un castello e poi casa</h2><p class="hand">ultimo giro in quota, poi si scende verso Bologna</p></div>
+      </header>
+      <div class="photos one">
+        <figure class="polaroid" style="--r: 1deg; --tape: rgba(31, 92, 67, .7); --tr: 3deg;">
+          <div class="ph" data-label="Castello di Haut-Koenigsbourg"><img loading="lazy" alt="Il castello di Haut-Koenigsbourg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_du_Haut-K%C5%93nigsbourg%2C_Alsace.jpg?width=1100" data-fb="https://commons.wikimedia.org/wiki/Special:FilePath/Chateau_de_Haut-Koenigsbourg.jpg?width=1100" onerror="imgFail(this)"></div>
+          <figcaption>Haut-Koenigsbourg, il castello in pietra rossa</figcaption>
+        </figure>
+      </div>
+      <ol class="plan">
+        <li><time>08:45</time><span>Check-out, bagagli (e souvenir) in auto</span></li>
+        <li><time>09:30</time><span>Castello di Haut-Koenigsbourg, con i biglietti già presi online</span></li>
+        <li><time>12:30</time><span>Si riparte per l'Italia</span></li>
+        <li><time>16:00</time><span>San Gottardo, secondo round</span></li>
+        <li><time>20:30</time><span>Bologna! (con il traffico del ponte, più verso le 22)</span></li>
+      </ol>
+      <div class="postit left">Se il castello finisce prima, si parte prima.</div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Prima di partire">
+    <div class="wrap">
+      <header class="day-head">
+        <div class="sticker s-berry"><svg aria-hidden="true"><use href="#d-star"/></svg></div>
+        <div class="ttl"><h2>Prima di partire</h2><p class="hand">le cose noiose, così poi non ci si pensa più</p></div>
+      </header>
+      <p class="progress" id="progress" aria-live="polite"></p>
+      <div class="checks" id="checks">
+        <button type="button" class="chk" role="checkbox" data-id="critair"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span><span class="txt">Vignetta Crit'Air per Strasburgo: ordinarla subito, arriva per posta</span></button>
+        <button type="button" class="chk" role="checkbox" data-id="vignetta"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span><span class="txt">E-vignetta svizzera, 40 CHF</span></button>
+        <button type="button" class="chk" role="checkbox" data-id="gomme"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span><span class="txt">Gomme invernali o catene a bordo</span></button>
+        <button type="button" class="chk" role="checkbox" data-id="cene"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span><span class="txt">Prenotare le tre cene: Dambach, Colmar, Obernai</span></button>
+        <button type="button" class="chk" role="checkbox" data-id="castello"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span><span class="txt">Biglietti online del castello</span></button>
+        <button type="button" class="chk" role="checkbox" data-id="contanti"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span><span class="txt">Contanti per mercatini e cauzione delle tazze</span></button>
+        <button type="button" class="chk" role="checkbox" data-id="guanti"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span><span class="txt">Guanti, sciarpa e scarpe comode</span></button>
+        <button type="button" class="chk" role="checkbox" data-id="playlist"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span><span class="txt">Playlist per otto ore di strada</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-label="Bingo dei mercatini">
+    <div class="wrap">
+      <header class="day-head">
+        <div class="sticker s-fir"><svg aria-hidden="true"><use href="#d-flake"/></svg></div>
+        <div class="ttl"><h2>Bingo dei mercatini</h2><p class="hand">un tris a colpi di «mia!»</p></div>
+      </header>
+      <div class="players">
+        <label class="player p1"><i></i><input id="n1" type="text" maxlength="12" aria-label="Nome del giocatore rosso" autocomplete="off"><b id="c1">0</b></label>
+        <label class="player p2"><i></i><input id="n2" type="text" maxlength="12" aria-label="Nome del giocatore verde" autocomplete="off"><b id="c2">0</b></label>
+      </div>
+      <div class="grid" id="grid">
+        <button type="button" class="cell" data-i="0"><span class="who"></span>Una cicogna (vale anche di peluche)</button>
+        <button type="button" class="cell" data-i="1"><span class="who"></span>Musicisti o un coro dal vivo</button>
+        <button type="button" class="cell" data-i="2"><span class="who"></span>Una casa a graticcio rosa</button>
+        <button type="button" class="cell" data-i="3"><span class="who"></span>Un giocoliere o un mangiafuoco</button>
+        <button type="button" class="cell" data-i="4"><span class="who"></span>Un bretzel più grande della faccia</button>
+        <button type="button" class="cell" data-i="5"><span class="who"></span>Un cane col cappottino</button>
+        <button type="button" class="cell" data-i="6"><span class="who"></span>Un mannele, l'omino di brioche</button>
+        <button type="button" class="cell" data-i="7"><span class="who"></span>Una facciata coperta di orsetti</button>
+        <button type="button" class="cell" data-i="8"><span class="who"></span>San Nicola o Babbo Natale in carne e ossa</button>
+      </div>
+      <div class="banner" id="banner" role="status" aria-live="polite"></div>
+      <p class="rules"><b>Come si gioca.</b> Chi avvista per primo una di queste cose la indica e dice «mia!»: se anche l'altro la vede, la casella è sua. Un tap la colora di rosso, due tap di verde, tre tap la svuota. Vince chi mette tre caselle in fila, anche in diagonale, e bloccare l'avversario è lecito. Se nessuno fa tris entro martedì, vince chi ha più caselle. In palio: la playlist del ritorno.</p>
+      <div class="extra">
+        <b>Fuori gara, da fare insieme:</b>
+        <div class="row" id="extras">
+          <button type="button" class="mini" role="checkbox" data-id="x-tazza"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span>tazza del mercatino a casa</button>
+          <button type="button" class="mini" role="checkbox" data-id="x-tarte"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span>tarte flambée</button>
+          <button type="button" class="mini" role="checkbox" data-id="x-vin"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span>vin chaud bianco</button>
+          <button type="button" class="mini" role="checkbox" data-id="x-ponte"><span class="box"><svg aria-hidden="true"><use href="#d-check"/></svg></span>foto sul ponte della Petite Venise</button>
+        </div>
+      </div>
+      <button type="button" class="reset" id="reset">Ricomincia il bingo</button>
+      <p class="credits">Foto: Wikimedia Commons, uso personale. Gzen92 (Colmar di notte), AlineRockstud68 (Colmar a Natale), Tournasol7 (Riquewihr): CC BY-SA 4.0. Rue Mercière: pubblico dominio. Haut-Koenigsbourg: CC BY 2.0. Dambach-la-Ville, Ribeauvillé e Place Kléber: autore e licenza sulla pagina del file su <a href="https://commons.wikimedia.org">commons.wikimedia.org</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<button type="button" class="nav prev" id="prev" aria-label="Pagina precedente">&#8249;</button>
+<button type="button" class="nav next" id="next" aria-label="Pagina successiva">&#8250;</button>
+<nav class="dots" id="dots" aria-label="Pagine"></nav>
+
+<script>
+(function () {
+  var KEY = "alsazia2026-v1";
+  var LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  var state = { checks: {}, bingo: [0,0,0,0,0,0,0,0,0], names: ["Rosso", "Verde"], slide: 0 };
+
+  // Il salvataggio può non essere disponibile (file locale, navigazione privata): la pagina funziona lo stesso.
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") {
+      if (saved.checks) state.checks = saved.checks;
+      if (Array.isArray(saved.bingo) && saved.bingo.length === 9) state.bingo = saved.bingo;
+      if (Array.isArray(saved.names) && saved.names.length === 2) state.names = saved.names;
+      if (typeof saved.slide === "number") state.slide = saved.slide;
+    }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function buzz() { try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} }
+
+  /* ---------- Swipe, pallini, frecce ---------- */
+  var deck = document.getElementById("deck");
+  var slides = Array.prototype.slice.call(deck.querySelectorAll(".slide"));
+  var dots = document.getElementById("dots");
+  var prev = document.getElementById("prev"), next = document.getElementById("next");
+  var current = 0;
+
+  slides.forEach(function (s, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Vai a: " + s.getAttribute("aria-label"));
+    b.addEventListener("click", function () { go(i, true); });
+    dots.appendChild(b);
+  });
+  function go(i, smooth) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth, behavior: smooth ? "smooth" : "auto" });
+  }
+  function mark(i) {
+    current = i;
+    Array.prototype.forEach.call(dots.children, function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    if (state.slide !== i) { state.slide = i; save(); }
+  }
+  var ticking = false;
+  deck.addEventListener("scroll", function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () { ticking = false; mark(Math.round(deck.scrollLeft / deck.clientWidth)); });
+  }, { passive: true });
+  prev.addEventListener("click", function () { go(current - 1, true); });
+  next.addEventListener("click", function () { go(current + 1, true); });
+  document.addEventListener("keydown", function (e) {
+    if (e.target && e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") { go(current + 1, true); }
+    if (e.key === "ArrowLeft") { go(current - 1, true); }
+  });
+  window.addEventListener("resize", function () { go(current, false); });
+
+  /* ---------- Checklist e "fuori gara" ---------- */
+  var chks = Array.prototype.slice.call(document.querySelectorAll(".chk, .mini"));
+  var mainChks = Array.prototype.slice.call(document.querySelectorAll(".chk"));
+  var progress = document.getElementById("progress");
+  function paintChecks() {
+    chks.forEach(function (b) { b.setAttribute("aria-checked", state.checks[b.dataset.id] ? "true" : "false"); });
+    var done = mainChks.filter(function (b) { return state.checks[b.dataset.id]; }).length;
+    progress.textContent = done === mainChks.length ? "tutto fatto, si può partire!" : done + " su " + mainChks.length + " fatte";
+  }
+  chks.forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.checks[b.dataset.id] = !state.checks[b.dataset.id];
+      save(); buzz(); paintChecks();
+    });
+  });
+
+  /* ---------- Bingo ---------- */
+  var cells = Array.prototype.slice.call(document.querySelectorAll(".cell"));
+  var n1 = document.getElementById("n1"), n2 = document.getElementById("n2");
+  var c1 = document.getElementById("c1"), c2 = document.getElementById("c2");
+  var banner = document.getElementById("banner");
+  function name(p) { return (state.names[p - 1] || "").trim() || (p === 1 ? "Rosso" : "Verde"); }
+  function winner() {
+    for (var k = 0; k < LINES.length; k++) {
+      var l = LINES[k], o = state.bingo[l[0]];
+      if (o && state.bingo[l[1]] === o && state.bingo[l[2]] === o) return { who: o, line: l };
+    }
+    return null;
+  }
+  function paintBingo() {
+    var a = 0, b = 0, w = winner();
+    cells.forEach(function (cell, i) {
+      var o = state.bingo[i];
+      cell.dataset.o = o;
+      cell.querySelector(".who").textContent = o ? name(o).charAt(0).toUpperCase() : "";
+      cell.classList.toggle("win", !!w && w.line.indexOf(i) !== -1);
+      cell.setAttribute("aria-pressed", o ? "true" : "false");
+      if (o === 1) a++; if (o === 2) b++;
+    });
+    c1.textContent = a; c2.textContent = b;
+    var msg = "";
+    if (w) { msg = "Tris! " + name(w.who) + " sceglie la playlist del ritorno"; }
+    else if (a + b === 9) { msg = (a > b ? name(1) : name(2)) + " vince ai punti, " + Math.max(a, b) + " a " + Math.min(a, b); }
+    banner.textContent = msg;
+    banner.classList.toggle("on", !!msg);
+  }
+  cells.forEach(function (cell, i) {
+    cell.addEventListener("click", function () {
+      state.bingo[i] = (state.bingo[i] + 1) % 3;
+      save(); buzz(); paintBingo();
+    });
+  });
+  n1.value = state.names[0]; n2.value = state.names[1];
+  [n1, n2].forEach(function (inp, k) {
+    inp.addEventListener("input", function () { state.names[k] = inp.value; save(); paintBingo(); });
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!window.confirm("Svuotare tutte le caselle del bingo?")) return;
+    state.bingo = [0,0,0,0,0,0,0,0,0]; save(); paintBingo();
+  });
+
+  paintChecks(); paintBingo();
+  // Riapre sull'ultima pagina vista
+  requestAnimationFrame(function () { go(state.slide || 0, false); mark(state.slide || 0); });
+})();
+</script>
+</body>
+</html>
